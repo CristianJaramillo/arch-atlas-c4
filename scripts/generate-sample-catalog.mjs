@@ -6,6 +6,10 @@
  * sus operaciones, las dependencias entre ellas y algunos incumplimientos de reglas
  * de nomenclatura para ejercitar el modo "⚠ Incumplimientos".
  *
+ * También crea contenedores que no son APIs, para mostrar todas las formas C4:
+ * bases de datos, un broker de eventos y aplicaciones web y móviles; las personas
+ * que usan esas plataformas y los sistemas externos a los que llegan los proxies.
+ *
  * Es determinista (semilla fija): ejecutarlo dos veces produce el mismo archivo.
  *
  *   node scripts/generate-sample-catalog.mjs
@@ -41,22 +45,22 @@ const AREAS = [
   {
     name: 'Sales and Service',
     composedOf: ['Channel Specific', 'Cross Channel', 'Customer Management', 'Sales', 'Marketing', 'Servicing'],
-    backend: 'la plataforma de canales',
+    external: 'crm',
   },
   {
     name: 'Operations and Execution',
     composedOf: ['Loans and Deposits', 'Cards', 'Payments', 'Account Management', 'Operational Services'],
-    backend: 'el core bancario',
+    external: 'core',
   },
   {
     name: 'Reference Data',
     composedOf: ['Party', 'Product Management', 'Market Data', 'External Agency'],
-    backend: 'el repositorio de datos maestros',
+    external: 'mdm',
   },
   {
     name: 'Business Support',
     composedOf: ['Document Management and Archive', 'Finance', 'IT Management', 'Human Resource Management'],
-    backend: 'el ERP corporativo',
+    external: 'erp',
   },
 ]
 
@@ -88,6 +92,30 @@ const SERVICE_DOMAINS = [
   ['Systems Operations', 'IT Management', false, [['Health Check', 'el estado del servicio'], ['Audit Log', 'la bitácora de auditoría']]],
 ]
 
+/** Sistemas externos: [clave, nombre, tecnología, descripción, protocolo con que lo llaman los proxies]. */
+const EXTERNAL_SYSTEMS = [
+  ['core', 'Core bancario', 'Mainframe', 'Sistema de registro de cuentas, préstamos y depósitos.', 'IBM MQ'],
+  ['cards', 'Procesador de tarjetas', 'Servicio de terceros', 'Emisión, autorización y compensación de tarjetas.', 'ISO 8583'],
+  ['bureau', 'Buró de crédito', 'Servicio de terceros', 'Historial y calificación crediticia de las personas.', 'HTTPS'],
+  ['payments', 'Red de pagos interbancaria', 'Cámara de compensación', 'Liquidación de transferencias entre bancos.', 'ISO 20022'],
+  ['messaging', 'Proveedor de mensajería', 'SaaS', 'Envío de SMS y correo electrónico.', 'HTTPS'],
+  ['idp', 'Proveedor de identidad', 'SaaS', 'Autenticación y emisión de tokens.', 'OIDC'],
+  ['crm', 'Plataforma CRM', 'SaaS', 'Gestión comercial y de la relación con el cliente.', 'HTTPS'],
+  ['mdm', 'Repositorio de datos maestros', 'MDM', 'Datos de referencia de personas y productos.', 'HTTPS'],
+  ['erp', 'ERP corporativo', 'ERP', 'Contabilidad, finanzas y operación interna.', 'SOAP'],
+]
+
+/** Sistema externo de cada Service Domain; si no aparece, el de su Business Area. */
+const SD_EXTERNAL = {
+  'Customer Access Entitlement': 'idp',
+  'Customer Credit Rating': 'bureau',
+  'Credit Card': 'cards',
+  'Card Authorization': 'cards',
+  'Payment Order': 'payments',
+  'Payment Execution': 'payments',
+  Correspondence: 'messaging',
+}
+
 /** Orquestaciones de la capa BUSINESS, una API por Business Area. */
 const ORCHESTRATIONS = {
   'Sales and Service': [['Execute', 'Customer Onboarding', 'orquestar el alta de un cliente nuevo'], ['Execute', 'Product Sale', 'orquestar la contratación de un producto'], ['Retrieve', 'Customer Overview', 'consolidar la vista 360 del cliente'], ['Initiate', 'Case Escalation', 'escalar un caso de servicio']],
@@ -115,11 +143,23 @@ const RECEPTION_ACTIONS = ['Retrieve', 'Initiate', 'Request', 'Update', 'Evaluat
 
 const LAYER_PREFIX = { RECEPTION: 'Rec', BUSINESS: 'Bus', DOMAIN: 'Dom', PROXY: 'Prx' }
 
+/** Forma de cada capa: los microservicios de dominio son hexagonales y los proxies, cajas C4 clásicas. */
+const LAYER_SHAPE = { RECEPTION: 'default', BUSINESS: 'default', DOMAIN: 'hexagonal', PROXY: 'container' }
+
+const DATABASES = [['PostgreSQL', 'JDBC'], ['Oracle Database', 'JDBC'], ['MongoDB', 'MongoDB Wire'], ['Redis', 'RESP']]
+/** Acciones de dominio que leen o escriben en la base de datos del Service Domain. */
+const PERSISTENT_ACTIONS = new Set(['Retrieve', 'Register', 'Update', 'Initiate', 'Capture'])
+/** Acciones de dominio que publican eventos en el broker. */
+const EVENT_ACTIONS = new Set(['Execute', 'Control', 'Notify'])
+
 // --- Construcción del catálogo -------------------------------------------------
 const stereotypes = []
 const apis = []
 const apiOperations = []
 const edges = []
+const containers = []
+const people = []
+const externalSystems = []
 
 const areaBySlug = new Map()
 for (const area of AREAS) {
@@ -170,6 +210,7 @@ function createApi(layer, displayName, parent, basePath) {
     ],
     data: { id, name: `${name} \n <<${layer}>>`, description: layer, active: true, type: 'API', width: 300, parent },
   }
+  if (LAYER_SHAPE[layer] !== 'default') api.shape = LAYER_SHAPE[layer]
   apis.push(api)
   return api
 }
@@ -214,9 +255,18 @@ function createOperation(api, layer, action, qualifierName, description) {
   return { op, qualifier: qualifierName }
 }
 
-const link = (source, target) => {
+const link = (source, target, protocol = 'HTTPS') => {
   if (!edges.some((e) => e.data.source === source.data.id && e.data.target === target.data.id))
-    edges.push({ data: { source: source.data.id, target: target.data.id, label: 'HTTPS' } })
+    edges.push({ data: { source: source.data.id, target: target.data.id, label: protocol } })
+}
+
+let containerSeq = 0
+function createContainer(shape, name, technology, description, parent, repo) {
+  const id = `CNT${String(containerSeq++).padStart(4, '0')}`
+  const container = { name, shape, technology, description, data: { id, parent } }
+  if (repo) container.repositories = [{ url: `https://git.example.com/arch-demo/${repo}` }]
+  containers.push(container)
+  return container
 }
 
 const unique = (list, count) => {
@@ -225,6 +275,14 @@ const unique = (list, count) => {
   while (out.length < count && pool.length) out.push(pool.splice(Math.floor(rand() * pool.length), 1)[0])
   return out
 }
+
+// Sistemas externos (elementos raíz).
+const externals = new Map()
+EXTERNAL_SYSTEMS.forEach(([key, name, technology, description, protocol], i) => {
+  const ext = { name, technology, description, data: { id: `EXT${String(i).padStart(3, '0')}` } }
+  externalSystems.push(ext)
+  externals.set(key, { ext, protocol })
+})
 
 // Capas DOMAIN y PROXY de cada Service Domain; RECEPTION cuando aplica.
 const bySd = new Map()
@@ -241,10 +299,13 @@ for (const [name, businessDomain, hasReception, qualifiers] of SERVICE_DOMAINS) 
     }
   }
 
+  const backend = externals.get(SD_EXTERNAL[name] ?? area.external)
   const proxyApi = createApi('PROXY', name, sd.slug, `/system${basePath}`)
   for (const [q, qEs] of qualifiers) {
     const action = pick(PROXY_ACTIONS)
-    entry.proxyOps.push(createOperation(proxyApi, 'PROXY', action, q, `Fachada hacia ${area.backend} para ${ACTIONS[action][1]} ${qEs}.`))
+    const proxy = createOperation(proxyApi, 'PROXY', action, q, `Fachada hacia ${backend.ext.name} para ${ACTIONS[action][1]} ${qEs}.`)
+    entry.proxyOps.push(proxy)
+    link(proxy.op, backend.ext, backend.protocol)
   }
 
   if (hasReception) {
@@ -293,10 +354,73 @@ for (const [areaName, ops] of businessOpsByArea) {
   }
 }
 
+// Contenedores que no son APIs ------------------------------------------------
+
+// Bases de datos: una por Service Domain con persistencia propia.
+for (const [name] of SERVICE_DOMAINS) {
+  const entry = bySd.get(name)
+  const persistent = entry.domainOps.filter((d) => PERSISTENT_ACTIONS.has(d.op.operationId.match(/^Dom_([A-Z][a-z]+)/)[1]))
+  if (!persistent.length || chance(0.25)) continue
+  const [technology, protocol] = pick(DATABASES)
+  const db = createContainer('database', `BD ${name}`, technology, `Almacena la información del Service Domain ${name}.`, sdNodes.get(name).slug)
+  for (const d of persistent) link(d.op, db, protocol)
+}
+
+// Broker de eventos corporativo: los dominios publican y Correspondence consume.
+const broker = createContainer(
+  'broker',
+  'Event Broker',
+  'Apache Kafka',
+  'Bus de eventos corporativo para la comunicación asíncrona entre Service Domains.',
+  camel('Business Support'),
+  'platform-event-broker',
+)
+for (const d of allDomainOps) {
+  if (EVENT_ACTIONS.has(d.op.operationId.match(/^Dom_([A-Z][a-z]+)/)[1])) link(d.op, broker, 'Kafka')
+}
+for (const d of bySd.get('Correspondence').domainOps) link(broker, d.op, 'Kafka')
+
+// Canales digitales: consumen la capa de recepción.
+const allReceptionOps = [...bySd.values()].flatMap((e) => e.receptionOps)
+const channels = [
+  [createContainer('webView', 'Banca en línea', 'React SPA', 'Portal web de autoservicio para clientes.', camel('Sales and Service'), 'channel-web-banking'), 0.7],
+  [createContainer('mobileApp', 'App móvil', 'Flutter', 'Aplicación móvil para clientes en iOS y Android.', camel('Sales and Service'), 'channel-mobile-app'), 0.55],
+]
+for (const [channel, share] of channels) {
+  for (const rec of allReceptionOps) if (chance(share)) link(channel, rec.op)
+}
+
+// Backoffice interno: usa las orquestaciones de negocio.
+const backoffice = createContainer('webView', 'Portal de backoffice', 'Angular', 'Herramienta interna para operaciones y soporte.', camel('Business Support'), 'backoffice-portal')
+for (const ops of businessOpsByArea.values()) for (const bus of ops) if (chance(0.5)) link(backoffice, bus.op)
+
+// Personas que usan las plataformas -------------------------------------------
+let personSeq = 0
+function createPerson(name, description) {
+  const person = { name, description, data: { id: `PER${String(personSeq++).padStart(3, '0')}` } }
+  people.push(person)
+  return person
+}
+const customer = createPerson('Cliente', 'Persona que consulta y opera sus productos desde los canales digitales.')
+for (const [channel] of channels) link(customer, channel, '')
+
+const teller = createPerson('Ejecutivo de sucursal', 'Atiende a los clientes en ventanilla.')
+for (const rec of bySd.get('Branch Location Operations').receptionOps) link(teller, rec.op, '')
+
+const agent = createPerson('Agente de contact center', 'Atiende llamadas y casos de servicio de los clientes.')
+for (const name of ['Contact Center Operations', 'Customer Case Management'])
+  for (const rec of bySd.get(name).receptionOps) link(agent, rec.op, '')
+
+const analyst = createPerson('Analista de operaciones', 'Opera procesos internos y da soporte desde el backoffice.')
+link(analyst, backoffice, '')
+
 const catalog = {
+  people,
+  externalSystems,
   apiOperations,
   stereotypes,
   apis,
+  containers,
   edges,
   numberOfApis: apis.length,
   numberOfOperations: apiOperations.length,
@@ -304,4 +428,4 @@ const catalog = {
 
 const target = fileURLToPath(new URL('../src/resources/api-catalog.json', import.meta.url))
 writeFileSync(target, JSON.stringify(catalog, null, 2) + '\n')
-console.log(`api-catalog.json: ${apis.length} APIs, ${apiOperations.length} operaciones, ${edges.length} dependencias, ${apiOperations.filter((o) => o.errors).length} con incumplimientos`)
+console.log(`api-catalog.json: ${people.length} personas, ${externalSystems.length} sistemas externos, ${apis.length} APIs, ${containers.length} contenedores, ${apiOperations.length} operaciones, ${edges.length} dependencias, ${apiOperations.filter((o) => o.errors).length} con incumplimientos`)

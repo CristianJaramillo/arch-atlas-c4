@@ -16,6 +16,8 @@ import { c4Stylesheet } from '../model/c4Style'
 import { computeC4Layout } from '../model/elkLayout'
 import type { NeighborRef, Selection } from '../model/selection'
 import DetailPanel from './DetailPanel.vue'
+import SequenceView from './SequenceView.vue'
+import { entryOperations } from '../model/sequence'
 import C4Legend from './C4Legend.vue'
 
 cytoscape.use(navigator)
@@ -23,12 +25,18 @@ cytoscape.use(navigator)
 const model = buildModel()
 const projector = new C4Projector(model)
 
-const INITIAL_LEVEL = 1
+const INITIAL_LEVEL = 0
 const expanded = shallowRef<Set<string>>(projector.expandedForLevel(INITIAL_LEVEL))
 const activeLevel = ref<number | null>(INITIAL_LEVEL)
 const selection = shallowRef<Selection | null>(null)
 const showIssues = ref(false)
+/** Colorear APIs y operaciones por capa de integración (por defecto, todo en la paleta azul C4). */
+const showLayers = ref(false)
 const busy = ref(false)
+/** Code View: operación cuyo diagrama de secuencia se muestra (null = vista de grafo). */
+const codeOperation = ref<string | null>(null)
+/** Elemento desde el que se abrió Code View: la secuencia arranca en él si puede. */
+const codeOrigin = ref<string | null>(null)
 const query = ref('')
 
 const container = ref<HTMLDivElement>()
@@ -46,6 +54,7 @@ const searchOptions = [...searchIndex.keys()].sort((a, b) => a.localeCompare(b))
 function onSearch() {
   const id = searchIndex.get(query.value)
   if (!id) return
+  codeOperation.value = null
   reveal(id)
   query.value = ''
 }
@@ -76,6 +85,7 @@ function render(opts: RenderOptions = {}) {
       if (id) n.position(previous.get(id)!)
     })
     c.nodes('.has-issues').toggleClass('show-issues', showIssues.value)
+    c.nodes().toggleClass('by-layer', showLayers.value)
   })
 
   const run = ++layoutRun
@@ -267,15 +277,42 @@ function reveal(id: string) {
 }
 
 function setLevel(level: number) {
+  codeOperation.value = null
   clearSelection()
   expanded.value = projector.expandedForLevel(level)
   activeLevel.value = level
   render({ fitAll: true })
 }
 
+/** Abre Code View para un elemento (o para la selección actual, o un flujo de ejemplo). */
+function openCodeView(id?: string) {
+  const fromId = id ?? (selection.value?.type === 'node' ? selection.value.node.id : null)
+  const firstPerson = [...model.nodes.values()].find((n) => n.kind === 'person')
+  const candidates = [
+    ...(fromId ? entryOperations(model, fromId) : []),
+    ...(firstPerson ? entryOperations(model, firstPerson.id) : []),
+    ...[...model.nodes.values()].filter((n) => n.kind === 'operation'),
+  ]
+  if (!candidates.length) return
+  const origin = fromId ? model.nodes.get(fromId) : firstPerson
+  codeOrigin.value = origin && (origin.kind === 'person' || origin.kind === 'container') ? origin.id : null
+  codeOperation.value = candidates[0]!.id
+}
+
+/** Desde Code View: vuelve al grafo con la operación visible y seleccionada. */
+function revealFromCode(id: string) {
+  codeOperation.value = null
+  reveal(id)
+}
+
 function toggleIssues() {
   showIssues.value = !showIssues.value
   cy?.nodes('.has-issues').toggleClass('show-issues', showIssues.value)
+}
+
+function toggleLayers() {
+  showLayers.value = !showLayers.value
+  cy?.nodes().toggleClass('by-layer', showLayers.value)
 }
 
 function exportPng() {
@@ -344,9 +381,9 @@ defineExpose({ reveal, setLevel })
           :key="level.id"
           type="button"
           class="seg"
-          :class="{ active: activeLevel === level.level }"
+          :class="{ active: level.level === null ? codeOperation !== null : !codeOperation && activeLevel === level.level }"
           :title="level.title"
-          @click="setLevel(level.level)"
+          @click="level.level === null ? openCodeView() : setLevel(level.level)"
         >
           {{ level.label }}
         </button>
@@ -366,10 +403,19 @@ defineExpose({ reveal, setLevel })
         </datalist>
       </label>
 
-      <div class="group" role="group" aria-label="Zoom y exportación">
+      <div v-show="!codeOperation" class="group" role="group" aria-label="Zoom y exportación">
         <button type="button" class="icon" title="Alejar" @click="zoomBy(1 / 1.3)">−</button>
         <button type="button" class="icon" title="Acercar" @click="zoomBy(1.3)">+</button>
         <button type="button" class="icon" title="Ajustar todo a la pantalla" @click="fitAll">⤢</button>
+        <button
+          type="button"
+          class="seg"
+          :class="{ active: showLayers }"
+          title="Colorear APIs y operaciones por capa de integración"
+          @click="toggleLayers"
+        >
+          ◐ Capas
+        </button>
         <button
           type="button"
           class="seg"
@@ -386,8 +432,8 @@ defineExpose({ reveal, setLevel })
     <div class="stage">
       <div ref="container" class="canvas" />
       <div v-if="busy" class="busy">Calculando diagrama…</div>
-      <C4Legend class="legend-pos" />
-      <div id="arch-minimap" class="minimap" title="Mapa general: arrastra el recuadro para navegar" />
+      <C4Legend v-show="!codeOperation" class="legend-pos" />
+      <div v-show="!codeOperation" id="arch-minimap" class="minimap" title="Mapa general: arrastra el recuadro para navegar" />
       <DetailPanel
         v-if="selection"
         class="panel-pos"
@@ -397,7 +443,15 @@ defineExpose({ reveal, setLevel })
         @toggle="toggle"
         @focus="focus"
         @reveal="reveal"
+        @sequence="openCodeView"
         @close="clearSelection"
+      />
+      <SequenceView
+        v-if="codeOperation"
+        v-model:operation-id="codeOperation"
+        :model="model"
+        :origin-id="codeOrigin"
+        @reveal="revealFromCode"
       />
     </div>
   </div>

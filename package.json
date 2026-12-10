@@ -15,6 +15,7 @@
     "cytoscape": "^3.35.1",
     "cytoscape-navigator": "^2.0.2",
     "elkjs": "^0.12.2",
+    "mermaid": "^12.4.1",
     "vue": "^3.5.47"
   },
   "devDependencies": {

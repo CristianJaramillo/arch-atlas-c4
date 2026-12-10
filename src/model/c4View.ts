@@ -9,38 +9,52 @@
  */
 import type { ElementDefinition } from 'cytoscape'
 import type { ArchModel, ArchNode, NodeKind } from './catalog'
+import { ELEMENT_SHAPES } from './c4Shapes'
 
 export const KIND_LABEL: Record<NodeKind, string> = {
+  person: 'Persona',
+  externalSystem: 'Sistema externo',
   area: 'Business Area',
   domain: 'Business Domain',
   serviceDomain: 'Service Domain',
   api: 'Contenedor: API',
+  container: 'Contenedor',
   operation: 'Componente: Operación',
 }
 
 /** Nivel C4 de cada tipo de elemento: se ve cuando el nivel activo lo supera. */
 export const KIND_LEVEL: Record<NodeKind, number> = {
+  person: 0,
+  externalSystem: 0,
   area: 0,
   domain: 1,
   serviceDomain: 2,
   api: 3,
+  container: 3,
   operation: 4,
 }
 
-/** Niveles de zoom semántico, al estilo de los diagramas C4. */
+/**
+ * Los cuatro diagramas del modelo C4 (https://c4model.com/diagrams).
+ * Los tres primeros son niveles del grafo (cuánto se expande); Code View cambia
+ * a un diagrama de secuencia Mermaid de una operación. Los niveles intermedios
+ * (Business Domain, Service Domain) siguen disponibles con doble clic.
+ */
 export const C4_LEVELS = [
-  { id: 'landscape', label: 'Áreas', title: 'Vista de paisaje: solo Business Areas', level: 0 },
-  { id: 'domains', label: 'Dominios', title: 'Business Domains dentro de cada área', level: 1 },
-  { id: 'systems', label: 'Service Domains', title: 'Service Domains (sistemas C4)', level: 2 },
-  { id: 'containers', label: 'APIs', title: 'APIs (contenedores C4)', level: 3 },
-  { id: 'components', label: 'Operaciones', title: 'Operaciones (componentes C4)', level: 4 },
+  { id: 'system', label: 'System View', title: 'Contexto: personas, sistemas (Business Areas) y sistemas externos', level: 0 },
+  { id: 'container', label: 'Container View', title: 'Contenedores: APIs, bases de datos, brokers y aplicaciones', level: 3 },
+  { id: 'component', label: 'Component View', title: 'Componentes: operaciones de cada API', level: 4 },
+  { id: 'code', label: 'Code View', title: 'Código: diagrama de secuencia (Mermaid) de una operación', level: null },
 ] as const
 
 export const LEAF_SIZE: Record<NodeKind, { w: number; h: number }> = {
+  person: { w: 210, h: 190 },
+  externalSystem: { w: 260, h: 120 },
   area: { w: 260, h: 120 },
   domain: { w: 250, h: 115 },
   serviceDomain: { w: 240, h: 115 },
   api: { w: 250, h: 125 },
+  container: { w: 250, h: 125 },
   operation: { w: 240, h: 120 },
 }
 
@@ -103,13 +117,16 @@ export class C4Projector {
       if (!this.isVisible(node.id, expanded)) continue
       const isCompound = expanded.has(node.id) && node.children.length > 0
       const stats = this.statsOf(node.id)
-      const size = LEAF_SIZE[node.kind]
+      // Los contenedores colapsados toman el tamaño de su forma.
+      const shape = !isCompound && node.shape ? node.shape : undefined
+      const size = shape ? ELEMENT_SHAPES[shape] : LEAF_SIZE[node.kind]
       const classes = [
         node.kind,
         isCompound ? 'boundary' : 'box',
         node.children.length ? 'expandable' : '',
         node.layer ? `layer-${node.layer.toLowerCase()}` : '',
         stats.issues ? 'has-issues' : '',
+        shape ? `shape-${shape}` : '',
       ]
       nodes.push({
         group: 'nodes',
@@ -141,7 +158,7 @@ export class C4Projector {
     }
 
     const edges: ElementDefinition[] = [...grouped.entries()].map(([key, e]) => {
-      const protocols = [...e.protocols].join(', ')
+      const protocols = [...e.protocols].filter(Boolean).join(', ')
       return {
         group: 'edges',
         data: {
@@ -149,7 +166,7 @@ export class C4Projector {
           source: e.source,
           target: e.target,
           count: e.count,
-          label: e.count === 1 ? `Usa [${protocols}]` : `${e.count} llamadas [${protocols}]`,
+          label: relationLabel(e.count, protocols),
         },
         classes: e.count > 1 ? 'aggregated' : '',
       }
@@ -168,11 +185,20 @@ export class C4Projector {
       case 'operation':
         lines.push(`[Componente: ${node.method} · ${node.layer}]`, '', truncate(node.description ?? '', 110))
         break
+      case 'person':
+        lines.push(`[${KIND_LABEL.person}]`, '', truncate(node.description ?? '', 80))
+        break
+      case 'externalSystem':
+        lines.push(`[${KIND_LABEL.externalSystem}${node.technology ? `: ${node.technology}` : ''}]`, '', truncate(node.description ?? '', 90))
+        break
+      case 'container':
+        lines.push(`[Contenedor: ${node.technology ?? ELEMENT_SHAPES[node.shape ?? 'default'].label}]`, '', truncate(node.description ?? '', 90))
+        break
       case 'api':
         lines.push(
           `[Contenedor: ${node.specification} ${node.version} · ${node.layer}]`,
           '',
-          node.basePath ?? '',
+          breakable(node.basePath ?? '').replace(/\//g, '\u200b/'),
           `⊕ ${plural(stats.operations, 'operación', 'operaciones')}`,
         )
         break
@@ -212,6 +238,12 @@ export class C4Projector {
  */
 const breakable = (text: string) =>
   text.replace(/_/g, '_\u200b').replace(/([a-z0-9])([A-Z])/g, '$1\u200b$2')
+
+/** "Usa [HTTPS]" / "3 llamadas [HTTPS]"; sin protocolo (p. ej. una persona) solo "Usa". */
+const relationLabel = (count: number, protocols: string) => {
+  const tech = protocols ? ` [${protocols}]` : ''
+  return count === 1 ? `Usa${tech}` : `${count} llamadas${tech}`
+}
 
 const truncate = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text)
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`

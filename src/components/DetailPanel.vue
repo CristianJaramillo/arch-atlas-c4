@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import type { Selection } from '../model/selection'
 import { KIND_LABEL } from '../model/c4View'
 import { LAYER_COLORS } from '../model/c4Style'
+import { ELEMENT_SHAPES } from '../model/c4Shapes'
 import type { ArchNode } from '../model/catalog'
 
 const props = defineProps<{ selection: Selection }>()
@@ -12,6 +13,7 @@ const emit = defineEmits<{
   toggle: [id: string]
   focus: [id: string]
   reveal: [id: string]
+  sequence: [id: string]
   close: []
 }>()
 
@@ -45,11 +47,22 @@ const issuesList = (text: string) => text.split(/\.\s+|\n/).map((s) => s.trim())
         <span v-if="node.node.layer" class="chip" :style="layerStyle(node.node)">{{ node.node.layer }}</span>
         <span v-if="node.node.method" class="chip method">{{ node.node.method }}</span>
         <span v-if="node.node.specification" class="chip">{{ node.node.specification }} {{ node.node.version }}</span>
+        <span v-if="node.node.technology" class="chip">{{ node.node.technology }}</span>
+        <span v-if="node.node.shape && node.node.shape !== 'default'" class="chip">◇ {{ ELEMENT_SHAPES[node.node.shape].label }}</span>
       </div>
 
       <div class="actions">
         <button type="button" class="btn primary" @click="emit('focus', node.node.id)" title="Acercar a este elemento y a sus relaciones">
           ⌖ Enfocar
+        </button>
+        <button
+          v-if="['operation', 'api', 'person', 'container'].includes(node.node.kind)"
+          type="button"
+          class="btn"
+          title="Ver el diagrama de secuencia (Code View)"
+          @click="emit('sequence', node.node.id)"
+        >
+          ⇄ Secuencia
         </button>
         <button v-if="node.node.children.length" type="button" class="btn" @click="emit('toggle', node.node.id)">
           {{ node.expanded ? '⊖ Colapsar' : '⊕ Expandir' }}
@@ -66,7 +79,7 @@ const issuesList = (text: string) => text.split(/\.\s+|\n/).map((s) => s.trim())
           <dt>Base path</dt>
           <dd><code>{{ node.node.basePath }}</code></dd>
         </template>
-        <template v-if="node.node.kind !== 'operation'">
+        <template v-if="['area', 'domain', 'serviceDomain', 'api'].includes(node.node.kind)">
           <dt>Contenido</dt>
           <dd>
             <template v-if="node.node.kind !== 'api'">{{ node.stats.apis }} APIs · </template>{{ node.stats.operations }} operaciones
@@ -118,18 +131,18 @@ const issuesList = (text: string) => text.split(/\.\s+|\n/).map((s) => s.trim())
         <button type="button" class="link" @click="emit('select', edge.target.id)">{{ edge.target.name }}</button>
       </h2>
       <p class="desc">
-        {{ edge.calls.length }} {{ edge.calls.length === 1 ? 'llamada' : 'llamadas' }} entre operaciones.
+        {{ edge.calls.length }} {{ edge.calls.length === 1 ? 'llamada' : 'llamadas' }} entre operaciones y contenedores.
         Pulsa una para mostrarla expandida en el diagrama.
       </p>
       <ul class="calls">
         <li v-for="(c, k) in edge.calls" :key="k">
           <button type="button" class="call" @click="emit('reveal', c.source.id)">
-            <span class="chip small" :style="layerStyle(c.source)">{{ c.source.method }}</span>
+            <span v-if="c.source.method" class="chip small" :style="layerStyle(c.source)">{{ c.source.method }}</span>
             {{ c.source.name }}
           </button>
           <span class="arrow">↓ {{ c.protocol }}</span>
           <button type="button" class="call" @click="emit('reveal', c.target.id)">
-            <span class="chip small" :style="layerStyle(c.target)">{{ c.target.method }}</span>
+            <span v-if="c.target.method" class="chip small" :style="layerStyle(c.target)">{{ c.target.method }}</span>
             {{ c.target.name }}
           </button>
         </li>

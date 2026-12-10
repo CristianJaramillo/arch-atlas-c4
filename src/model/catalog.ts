@@ -2,16 +2,22 @@
  * Modelo de arquitectura construido a partir de `api-catalog.json`.
  *
  * Jerarquía (BIAN → C4):
+ *   Persona          → persona               (C4: Person), fuera de las fronteras
+ *   Sistema externo  → sistema externo       (C4: External Software System), fuera de las fronteras
  *   Business Area    → frontera empresarial  (C4: Enterprise boundary)
  *   Business Domain  → frontera              (C4: boundary)
  *   Service Domain   → sistema               (C4: Software System)
  *   API              → contenedor            (C4: Container)
+ *   Otro contenedor  → contenedor            (C4: Container: base de datos, broker, web, app móvil)
  *   Operación        → componente            (C4: Component)
  */
 import rawCatalog from '../resources/api-catalog.json'
 
 export type Layer = 'RECEPTION' | 'BUSINESS' | 'DOMAIN' | 'PROXY'
-export type NodeKind = 'area' | 'domain' | 'serviceDomain' | 'api' | 'operation'
+export type NodeKind = 'person' | 'externalSystem' | 'area' | 'domain' | 'serviceDomain' | 'api' | 'container' | 'operation'
+
+/** Forma con la que se dibuja un elemento, al estilo de la librería C4 de draw.io. */
+export type ElementShape = 'default' | 'container' | 'hexagonal' | 'database' | 'mobileApp' | 'webView' | 'broker' | 'person'
 
 export interface ArchNode {
   id: string
@@ -31,6 +37,9 @@ export interface ArchNode {
   version?: string
   basePath?: string
   repositories?: string[]
+  /** APIs y contenedores: forma del diagrama y tecnología. */
+  shape?: ElementShape
+  technology?: string
 }
 
 export interface ArchRelation {
@@ -62,6 +71,19 @@ interface RawApi {
   version: string
   basePath: string
   repositories?: { url: string }[]
+  /** Opcional: forma con la que se dibuja la API (por defecto `default`). */
+  shape?: ElementShape
+  data: { id: string; parent: string }
+}
+
+/** Contenedor que no es una API: base de datos, broker, aplicación web o móvil. */
+interface RawContainer {
+  name: string
+  shape: ElementShape
+  technology?: string
+  description?: string
+  layer?: Layer
+  repositories?: { url: string }[]
   data: { id: string; parent: string }
 }
 
@@ -75,10 +97,24 @@ interface RawOperation {
   data: { id: string; parent: string }
 }
 
+/** Persona o sistema externo: elementos raíz, fuera de las fronteras BIAN. */
+interface RawActor {
+  name: string
+  description?: string
+  technology?: string
+  data: { id: string }
+}
+
 interface RawCatalog {
   apis: RawApi[]
   apiOperations: RawOperation[]
   stereotypes: RawStereotype[]
+  /** Opcional: contenedores que no son APIs. */
+  containers?: RawContainer[]
+  /** Opcional: usuarios de las plataformas (C4: Person). */
+  people?: RawActor[]
+  /** Opcional: sistemas fuera de la organización (C4: External Software System). */
+  externalSystems?: RawActor[]
   edges: { data: { source: string; target: string; label?: string } }[]
 }
 
@@ -141,6 +177,30 @@ export function buildModel(catalog: RawCatalog = rawCatalog as unknown as RawCat
       version: api.version,
       basePath: api.basePath,
       repositories: (api.repositories ?? []).map((r) => r.url),
+      shape: api.shape ?? 'default',
+    })
+  }
+
+  // 3a. Personas y sistemas externos (elementos raíz).
+  for (const p of catalog.people ?? []) {
+    add({ id: p.data.id, kind: 'person', name: p.name, parentId: null, description: p.description, shape: 'person' })
+  }
+  for (const x of catalog.externalSystems ?? []) {
+    add({ id: x.data.id, kind: 'externalSystem', name: x.name, parentId: null, description: x.description, technology: x.technology })
+  }
+
+  // 3b. Otros contenedores (bases de datos, brokers, aplicaciones).
+  for (const c of catalog.containers ?? []) {
+    add({
+      id: c.data.id,
+      kind: 'container',
+      name: c.name,
+      parentId: c.data.parent,
+      layer: c.layer,
+      description: c.description,
+      technology: c.technology,
+      shape: c.shape,
+      repositories: (c.repositories ?? []).map((r) => r.url),
     })
   }
 

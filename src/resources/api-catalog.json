@@ -1,4 +1,108 @@
 {
+  "people": [
+    {
+      "name": "Cliente",
+      "description": "Persona que consulta y opera sus productos desde los canales digitales.",
+      "data": {
+        "id": "PER000"
+      }
+    },
+    {
+      "name": "Ejecutivo de sucursal",
+      "description": "Atiende a los clientes en ventanilla.",
+      "data": {
+        "id": "PER001"
+      }
+    },
+    {
+      "name": "Agente de contact center",
+      "description": "Atiende llamadas y casos de servicio de los clientes.",
+      "data": {
+        "id": "PER002"
+      }
+    },
+    {
+      "name": "Analista de operaciones",
+      "description": "Opera procesos internos y da soporte desde el backoffice.",
+      "data": {
+        "id": "PER003"
+      }
+    }
+  ],
+  "externalSystems": [
+    {
+      "name": "Core bancario",
+      "technology": "Mainframe",
+      "description": "Sistema de registro de cuentas, préstamos y depósitos.",
+      "data": {
+        "id": "EXT000"
+      }
+    },
+    {
+      "name": "Procesador de tarjetas",
+      "technology": "Servicio de terceros",
+      "description": "Emisión, autorización y compensación de tarjetas.",
+      "data": {
+        "id": "EXT001"
+      }
+    },
+    {
+      "name": "Buró de crédito",
+      "technology": "Servicio de terceros",
+      "description": "Historial y calificación crediticia de las personas.",
+      "data": {
+        "id": "EXT002"
+      }
+    },
+    {
+      "name": "Red de pagos interbancaria",
+      "technology": "Cámara de compensación",
+      "description": "Liquidación de transferencias entre bancos.",
+      "data": {
+        "id": "EXT003"
+      }
+    },
+    {
+      "name": "Proveedor de mensajería",
+      "technology": "SaaS",
+      "description": "Envío de SMS y correo electrónico.",
+      "data": {
+        "id": "EXT004"
+      }
+    },
+    {
+      "name": "Proveedor de identidad",
+      "technology": "SaaS",
+      "description": "Autenticación y emisión de tokens.",
+      "data": {
+        "id": "EXT005"
+      }
+    },
+    {
+      "name": "Plataforma CRM",
+      "technology": "SaaS",
+      "description": "Gestión comercial y de la relación con el cliente.",
+      "data": {
+        "id": "EXT006"
+      }
+    },
+    {
+      "name": "Repositorio de datos maestros",
+      "technology": "MDM",
+      "description": "Datos de referencia de personas y productos.",
+      "data": {
+        "id": "EXT007"
+      }
+    },
+    {
+      "name": "ERP corporativo",
+      "technology": "ERP",
+      "description": "Contabilidad, finanzas y operación interna.",
+      "data": {
+        "id": "EXT008"
+      }
+    }
+  ],
   "apiOperations": [
     {
       "type": "DOMAIN",
@@ -108,12 +212,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/cashDrawer/execute",
       "fullPath": "PUT /system/channelSpecific/branchLocationOperations/v1/cashDrawer/execute",
-      "description": "Fachada hacia la plataforma de canales para ejecutar la caja de la sucursal.",
+      "description": "Fachada hacia Plataforma CRM para ejecutar la caja de la sucursal.",
       "errors": "",
       "data": {
         "id": "OP00005",
         "name": "Prx_ExecuteCashDrawerV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para ejecutar la caja de la sucursal.",
+        "description": "Fachada hacia Plataforma CRM para ejecutar la caja de la sucursal.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -128,12 +232,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/tellerSession/execute",
       "fullPath": "PUT /system/channelSpecific/branchLocationOperations/v1/tellerSession/execute",
-      "description": "Fachada hacia la plataforma de canales para ejecutar la sesión del cajero.",
+      "description": "Fachada hacia Plataforma CRM para ejecutar la sesión del cajero.",
       "errors": "This operation requires changing the description response \"Not content\" to \"No Content\".",
       "data": {
         "id": "OP00006",
         "name": "Prx_ExecuteTellerSessionV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para ejecutar la sesión del cajero.",
+        "description": "Fachada hacia Plataforma CRM para ejecutar la sesión del cajero.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -148,12 +252,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/branchSchedule/execute",
       "fullPath": "PUT /system/channelSpecific/branchLocationOperations/v1/branchSchedule/execute",
-      "description": "Fachada hacia la plataforma de canales para ejecutar el horario de la sucursal.",
+      "description": "Fachada hacia Plataforma CRM para ejecutar el horario de la sucursal.",
       "errors": "",
       "data": {
         "id": "OP00007",
         "name": "Prx_ExecuteBranchScheduleV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para ejecutar el horario de la sucursal.",
+        "description": "Fachada hacia Plataforma CRM para ejecutar el horario de la sucursal.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -328,12 +432,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/callRecord/retrieve",
       "fullPath": "GET /system/channelSpecific/contactCenterOperations/v1/callRecord/retrieve",
-      "description": "Fachada hacia la plataforma de canales para consultar el registro de la llamada.",
+      "description": "Fachada hacia Plataforma CRM para consultar el registro de la llamada.",
       "errors": "This operation requires changing the description response \"Success\" to \"OK\".",
       "data": {
         "id": "OP00016",
         "name": "Prx_RetrieveCallRecordV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para consultar el registro de la llamada.",
+        "description": "Fachada hacia Plataforma CRM para consultar el registro de la llamada.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -348,12 +452,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/registerIdentityCheck/register",
       "fullPath": "POST /system/channelSpecific/contactCenterOperations/v1/registerIdentityCheck/register",
-      "description": "Fachada hacia la plataforma de canales para registrar la validación de identidad del cliente.",
+      "description": "Fachada hacia Plataforma CRM para registrar la validación de identidad del cliente.",
       "errors": "The Behavior Qualifier cannot include the action term value \"register\". Remove the Action Term of \"registerIdentityCheck\".",
       "data": {
         "id": "OP00017",
         "name": "Prx_RegisterRegisterIdentityCheckV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para registrar la validación de identidad del cliente.",
+        "description": "Fachada hacia Plataforma CRM para registrar la validación de identidad del cliente.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -368,12 +472,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/callbackRequest/retrieve",
       "fullPath": "POST /system/channelSpecific/contactCenterOperations/v1/callbackRequest/retrieve",
-      "description": "Fachada hacia la plataforma de canales para consultar la solicitud de devolución de llamada.",
+      "description": "Fachada hacia Plataforma CRM para consultar la solicitud de devolución de llamada.",
       "errors": "Invalid Action Term \"retrieve\" for HTTP method \"POST\". For Action Term \"retrieve\" use \"GET\"",
       "data": {
         "id": "OP00018",
         "name": "Prx_RetrieveCallbackRequestV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para consultar la solicitud de devolución de llamada.",
+        "description": "Fachada hacia Plataforma CRM para consultar la solicitud de devolución de llamada.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -508,12 +612,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/accessProfile/register",
       "fullPath": "POST /system/crossChannel/customerAccessEntitlement/v1/accessProfile/register",
-      "description": "Fachada hacia la plataforma de canales para registrar el perfil de acceso del cliente.",
+      "description": "Fachada hacia Proveedor de identidad para registrar el perfil de acceso del cliente.",
       "errors": "",
       "data": {
         "id": "OP00025",
         "name": "Prx_RegisterAccessProfileV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para registrar el perfil de acceso del cliente.",
+        "description": "Fachada hacia Proveedor de identidad para registrar el perfil de acceso del cliente.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -528,12 +632,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/deviceBinding/retrieve",
       "fullPath": "GET /system/crossChannel/customerAccessEntitlement/v1/deviceBinding/retrieve",
-      "description": "Fachada hacia la plataforma de canales para consultar el enrolamiento del dispositivo.",
+      "description": "Fachada hacia Proveedor de identidad para consultar el enrolamiento del dispositivo.",
       "errors": "This operation requires changing the description response \"Success\" to \"OK\".",
       "data": {
         "id": "OP00026",
         "name": "Prx_RetrieveDeviceBindingV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para consultar el enrolamiento del dispositivo.",
+        "description": "Fachada hacia Proveedor de identidad para consultar el enrolamiento del dispositivo.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -548,12 +652,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/sessionToken/retrieve",
       "fullPath": "GET /system/crossChannel/customerAccessEntitlement/v1/sessionToken/retrieve",
-      "description": "Fachada hacia la plataforma de canales para consultar el token de sesión.",
+      "description": "Fachada hacia Proveedor de identidad para consultar el token de sesión.",
       "errors": "",
       "data": {
         "id": "OP00027",
         "name": "Prx_RetrieveSessionTokenV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para consultar el token de sesión.",
+        "description": "Fachada hacia Proveedor de identidad para consultar el token de sesión.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -668,12 +772,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/retrieveCustomerSummary/retrieve",
       "fullPath": "GET /system/crossChannel/customerWorkbench/v1/retrieveCustomerSummary/retrieve",
-      "description": "Fachada hacia la plataforma de canales para consultar el resumen del cliente.",
+      "description": "Fachada hacia Plataforma CRM para consultar el resumen del cliente.",
       "errors": "The Behavior Qualifier cannot include the action term value \"retrieve\". Remove the Action Term of \"retrieveCustomerSummary\".",
       "data": {
         "id": "OP00033",
         "name": "Prx_RetrieveRetrieveCustomerSummaryV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para consultar el resumen del cliente.",
+        "description": "Fachada hacia Plataforma CRM para consultar el resumen del cliente.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -688,12 +792,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/pendingTask/update",
       "fullPath": "PUT /system/crossChannel/customerWorkbench/v1/pendingTask/update",
-      "description": "Fachada hacia la plataforma de canales para actualizar las tareas pendientes del cliente.",
+      "description": "Fachada hacia Plataforma CRM para actualizar las tareas pendientes del cliente.",
       "errors": "",
       "data": {
         "id": "OP00034",
         "name": "Prx_UpdatePendingTaskV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para actualizar las tareas pendientes del cliente.",
+        "description": "Fachada hacia Plataforma CRM para actualizar las tareas pendientes del cliente.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -768,12 +872,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/agreementTerms/register",
       "fullPath": "POST /system/customerManagement/customerAgreement/v1/agreementTerms/register",
-      "description": "Fachada hacia la plataforma de canales para registrar los términos del contrato.",
+      "description": "Fachada hacia Plataforma CRM para registrar los términos del contrato.",
       "errors": "",
       "data": {
         "id": "OP00038",
         "name": "Prx_RegisterAgreementTermsV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para registrar los términos del contrato.",
+        "description": "Fachada hacia Plataforma CRM para registrar los términos del contrato.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -788,12 +892,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/consent/register",
       "fullPath": "POST /system/customerManagement/customerAgreement/v1/consent/register",
-      "description": "Fachada hacia la plataforma de canales para registrar el consentimiento del cliente.",
+      "description": "Fachada hacia Plataforma CRM para registrar el consentimiento del cliente.",
       "errors": "",
       "data": {
         "id": "OP00039",
         "name": "Prx_RegisterConsentV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para registrar el consentimiento del cliente.",
+        "description": "Fachada hacia Plataforma CRM para registrar el consentimiento del cliente.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -808,12 +912,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/signature/register",
       "fullPath": "POST /system/customerManagement/customerAgreement/v1/signature/register",
-      "description": "Fachada hacia la plataforma de canales para registrar la firma del contrato.",
+      "description": "Fachada hacia Plataforma CRM para registrar la firma del contrato.",
       "errors": "",
       "data": {
         "id": "OP00040",
         "name": "Prx_RegisterSignatureV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para registrar la firma del contrato.",
+        "description": "Fachada hacia Plataforma CRM para registrar la firma del contrato.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -988,12 +1092,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/creditScore/update",
       "fullPath": "PUT /system/customerManagement/customerCreditRating/v1/creditScore/update",
-      "description": "Fachada hacia la plataforma de canales para actualizar la calificación crediticia.",
+      "description": "Fachada hacia Buró de crédito para actualizar la calificación crediticia.",
       "errors": "",
       "data": {
         "id": "OP00049",
         "name": "Prx_UpdateCreditScoreV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para actualizar la calificación crediticia.",
+        "description": "Fachada hacia Buró de crédito para actualizar la calificación crediticia.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1008,12 +1112,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/bureauReport/execute",
       "fullPath": "PUT /system/customerManagement/customerCreditRating/v1/bureauReport/execute",
-      "description": "Fachada hacia la plataforma de canales para ejecutar el reporte de buró.",
+      "description": "Fachada hacia Buró de crédito para ejecutar el reporte de buró.",
       "errors": "",
       "data": {
         "id": "OP00050",
         "name": "Prx_ExecuteBureauReportV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para ejecutar el reporte de buró.",
+        "description": "Fachada hacia Buró de crédito para ejecutar el reporte de buró.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1028,12 +1132,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/executeRiskProfile/execute",
       "fullPath": "PUT /system/customerManagement/customerCreditRating/v1/executeRiskProfile/execute",
-      "description": "Fachada hacia la plataforma de canales para ejecutar el perfil de riesgo.",
+      "description": "Fachada hacia Buró de crédito para ejecutar el perfil de riesgo.",
       "errors": "The Behavior Qualifier cannot include the action term value \"execute\". Remove the Action Term of \"executeRiskProfile\".",
       "data": {
         "id": "OP00051",
         "name": "Prx_ExecuteExecuteRiskProfileV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para ejecutar el perfil de riesgo.",
+        "description": "Fachada hacia Buró de crédito para ejecutar el perfil de riesgo.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1128,12 +1232,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/offer/execute",
       "fullPath": "PUT /system/sales/customerOffer/v1/offer/execute",
-      "description": "Fachada hacia la plataforma de canales para ejecutar la oferta comercial.",
+      "description": "Fachada hacia Plataforma CRM para ejecutar la oferta comercial.",
       "errors": "",
       "data": {
         "id": "OP00056",
         "name": "Prx_ExecuteOfferV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para ejecutar la oferta comercial.",
+        "description": "Fachada hacia Plataforma CRM para ejecutar la oferta comercial.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1148,12 +1252,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/preApproval/update",
       "fullPath": "PUT /system/sales/customerOffer/v1/preApproval/update",
-      "description": "Fachada hacia la plataforma de canales para actualizar la preaprobación de crédito.",
+      "description": "Fachada hacia Plataforma CRM para actualizar la preaprobación de crédito.",
       "errors": "",
       "data": {
         "id": "OP00057",
         "name": "Prx_UpdatePreApprovalV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para actualizar la preaprobación de crédito.",
+        "description": "Fachada hacia Plataforma CRM para actualizar la preaprobación de crédito.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1168,12 +1272,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/campaignResponse/execute",
       "fullPath": "POST /system/sales/customerOffer/v1/campaignResponse/execute",
-      "description": "Fachada hacia la plataforma de canales para ejecutar la respuesta a la campaña.",
+      "description": "Fachada hacia Plataforma CRM para ejecutar la respuesta a la campaña.",
       "errors": "Invalid Action Term \"execute\" for HTTP method \"POST\". For Action Term \"execute\" use \"PUT,PATCH\"",
       "data": {
         "id": "OP00058",
         "name": "Prx_ExecuteCampaignResponseV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para ejecutar la respuesta a la campaña.",
+        "description": "Fachada hacia Plataforma CRM para ejecutar la respuesta a la campaña.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1328,12 +1432,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/complaint/execute",
       "fullPath": "PUT /system/servicing/customerCaseManagement/v1/complaint/execute",
-      "description": "Fachada hacia la plataforma de canales para ejecutar la queja del cliente.",
+      "description": "Fachada hacia Plataforma CRM para ejecutar la queja del cliente.",
       "errors": "",
       "data": {
         "id": "OP00066",
         "name": "Prx_ExecuteComplaintV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para ejecutar la queja del cliente.",
+        "description": "Fachada hacia Plataforma CRM para ejecutar la queja del cliente.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1348,12 +1452,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/serviceRequest/update",
       "fullPath": "PUT /system/servicing/customerCaseManagement/v1/serviceRequest/update",
-      "description": "Fachada hacia la plataforma de canales para actualizar la solicitud de servicio.",
+      "description": "Fachada hacia Plataforma CRM para actualizar la solicitud de servicio.",
       "errors": "",
       "data": {
         "id": "OP00067",
         "name": "Prx_UpdateServiceRequestV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para actualizar la solicitud de servicio.",
+        "description": "Fachada hacia Plataforma CRM para actualizar la solicitud de servicio.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1368,12 +1472,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/caseResolution/execute",
       "fullPath": "POST /system/servicing/customerCaseManagement/v1/caseResolution/execute",
-      "description": "Fachada hacia la plataforma de canales para ejecutar la resolución del caso.",
+      "description": "Fachada hacia Plataforma CRM para ejecutar la resolución del caso.",
       "errors": "Invalid Action Term \"execute\" for HTTP method \"POST\". For Action Term \"execute\" use \"PUT,PATCH\"",
       "data": {
         "id": "OP00068",
         "name": "Prx_ExecuteCaseResolutionV1 \n <<Operation>>",
-        "description": "Fachada hacia la plataforma de canales para ejecutar la resolución del caso.",
+        "description": "Fachada hacia Plataforma CRM para ejecutar la resolución del caso.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1568,12 +1672,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/loanApplication/retrieve",
       "fullPath": "GET /system/loansAndDeposits/consumerLoan/v1/loanApplication/retrieve",
-      "description": "Fachada hacia el core bancario para consultar la solicitud de préstamo.",
+      "description": "Fachada hacia Core bancario para consultar la solicitud de préstamo.",
       "errors": "",
       "data": {
         "id": "OP00078",
         "name": "Prx_RetrieveLoanApplicationV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para consultar la solicitud de préstamo.",
+        "description": "Fachada hacia Core bancario para consultar la solicitud de préstamo.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1588,12 +1692,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/disbursement/register",
       "fullPath": "POST /system/loansAndDeposits/consumerLoan/v1/disbursement/register",
-      "description": "Fachada hacia el core bancario para registrar la disposición del préstamo.",
+      "description": "Fachada hacia Core bancario para registrar la disposición del préstamo.",
       "errors": "",
       "data": {
         "id": "OP00079",
         "name": "Prx_RegisterDisbursementV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para registrar la disposición del préstamo.",
+        "description": "Fachada hacia Core bancario para registrar la disposición del préstamo.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1608,12 +1712,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/repaymentSchedule/retrieve",
       "fullPath": "GET /system/loansAndDeposits/consumerLoan/v1/repaymentSchedule/retrieve",
-      "description": "Fachada hacia el core bancario para consultar la tabla de amortización.",
+      "description": "Fachada hacia Core bancario para consultar la tabla de amortización.",
       "errors": "",
       "data": {
         "id": "OP00080",
         "name": "Prx_RetrieveRepaymentScheduleV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para consultar la tabla de amortización.",
+        "description": "Fachada hacia Core bancario para consultar la tabla de amortización.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1628,12 +1732,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/earlyPayoff/execute",
       "fullPath": "PUT /system/loansAndDeposits/consumerLoan/v1/earlyPayoff/execute",
-      "description": "Fachada hacia el core bancario para ejecutar la liquidación anticipada.",
+      "description": "Fachada hacia Core bancario para ejecutar la liquidación anticipada.",
       "errors": "",
       "data": {
         "id": "OP00081",
         "name": "Prx_ExecuteEarlyPayoffV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para ejecutar la liquidación anticipada.",
+        "description": "Fachada hacia Core bancario para ejecutar la liquidación anticipada.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1788,12 +1892,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/registerAccountOpening/register",
       "fullPath": "POST /system/loansAndDeposits/savingsAccount/v1/registerAccountOpening/register",
-      "description": "Fachada hacia el core bancario para registrar la apertura de la cuenta.",
+      "description": "Fachada hacia Core bancario para registrar la apertura de la cuenta.",
       "errors": "The Behavior Qualifier cannot include the action term value \"register\". Remove the Action Term of \"registerAccountOpening\".",
       "data": {
         "id": "OP00089",
         "name": "Prx_RegisterRegisterAccountOpeningV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para registrar la apertura de la cuenta.",
+        "description": "Fachada hacia Core bancario para registrar la apertura de la cuenta.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1808,12 +1912,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/interestAccrual/retrieve",
       "fullPath": "GET /system/loansAndDeposits/savingsAccount/v1/interestAccrual/retrieve",
-      "description": "Fachada hacia el core bancario para consultar el devengo de intereses.",
+      "description": "Fachada hacia Core bancario para consultar el devengo de intereses.",
       "errors": "",
       "data": {
         "id": "OP00090",
         "name": "Prx_RetrieveInterestAccrualV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para consultar el devengo de intereses.",
+        "description": "Fachada hacia Core bancario para consultar el devengo de intereses.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1828,12 +1932,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/withdrawal/update",
       "fullPath": "PUT /system/loansAndDeposits/savingsAccount/v1/withdrawal/update",
-      "description": "Fachada hacia el core bancario para actualizar el retiro.",
+      "description": "Fachada hacia Core bancario para actualizar el retiro.",
       "errors": "",
       "data": {
         "id": "OP00091",
         "name": "Prx_UpdateWithdrawalV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para actualizar el retiro.",
+        "description": "Fachada hacia Core bancario para actualizar el retiro.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1928,12 +2032,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/depositPlacement/update",
       "fullPath": "PUT /system/loansAndDeposits/termDeposit/v1/depositPlacement/update",
-      "description": "Fachada hacia el core bancario para actualizar la constitución del depósito.",
+      "description": "Fachada hacia Core bancario para actualizar la constitución del depósito.",
       "errors": "This operation requires changing the description response \"Not content\" to \"No Content\".",
       "data": {
         "id": "OP00096",
         "name": "Prx_UpdateDepositPlacementV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para actualizar la constitución del depósito.",
+        "description": "Fachada hacia Core bancario para actualizar la constitución del depósito.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -1948,12 +2052,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/maturityInstruction/update",
       "fullPath": "PUT /system/loansAndDeposits/termDeposit/v1/maturityInstruction/update",
-      "description": "Fachada hacia el core bancario para actualizar la instrucción al vencimiento.",
+      "description": "Fachada hacia Core bancario para actualizar la instrucción al vencimiento.",
       "errors": "",
       "data": {
         "id": "OP00097",
         "name": "Prx_UpdateMaturityInstructionV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para actualizar la instrucción al vencimiento.",
+        "description": "Fachada hacia Core bancario para actualizar la instrucción al vencimiento.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2068,12 +2172,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/cardActivation/retrieve",
       "fullPath": "GET /system/cards/creditCard/v1/cardActivation/retrieve",
-      "description": "Fachada hacia el core bancario para consultar la activación de la tarjeta.",
+      "description": "Fachada hacia Procesador de tarjetas para consultar la activación de la tarjeta.",
       "errors": "",
       "data": {
         "id": "OP00103",
         "name": "Prx_RetrieveCardActivationV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para consultar la activación de la tarjeta.",
+        "description": "Fachada hacia Procesador de tarjetas para consultar la activación de la tarjeta.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2088,12 +2192,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/creditLimit/retrieve",
       "fullPath": "GET /system/cards/creditCard/v1/creditLimit/retrieve",
-      "description": "Fachada hacia el core bancario para consultar la línea de crédito.",
+      "description": "Fachada hacia Procesador de tarjetas para consultar la línea de crédito.",
       "errors": "",
       "data": {
         "id": "OP00104",
         "name": "Prx_RetrieveCreditLimitV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para consultar la línea de crédito.",
+        "description": "Fachada hacia Procesador de tarjetas para consultar la línea de crédito.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2108,12 +2212,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/cardStatement/register",
       "fullPath": "POST /system/cards/creditCard/v1/cardStatement/register",
-      "description": "Fachada hacia el core bancario para registrar el estado de cuenta de la tarjeta.",
+      "description": "Fachada hacia Procesador de tarjetas para registrar el estado de cuenta de la tarjeta.",
       "errors": "This operation requires changing the description response \"Success\" to \"Created\".",
       "data": {
         "id": "OP00105",
         "name": "Prx_RegisterCardStatementV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para registrar el estado de cuenta de la tarjeta.",
+        "description": "Fachada hacia Procesador de tarjetas para registrar el estado de cuenta de la tarjeta.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2128,12 +2232,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/cardBlock/retrieve",
       "fullPath": "GET /system/cards/creditCard/v1/cardBlock/retrieve",
-      "description": "Fachada hacia el core bancario para consultar el bloqueo de la tarjeta.",
+      "description": "Fachada hacia Procesador de tarjetas para consultar el bloqueo de la tarjeta.",
       "errors": "",
       "data": {
         "id": "OP00106",
         "name": "Prx_RetrieveCardBlockV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para consultar el bloqueo de la tarjeta.",
+        "description": "Fachada hacia Procesador de tarjetas para consultar el bloqueo de la tarjeta.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2268,12 +2372,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/authorization/retrieve",
       "fullPath": "GET /system/cards/cardAuthorization/v1/authorization/retrieve",
-      "description": "Fachada hacia el core bancario para consultar la autorización de la compra.",
+      "description": "Fachada hacia Procesador de tarjetas para consultar la autorización de la compra.",
       "errors": "",
       "data": {
         "id": "OP00113",
         "name": "Prx_RetrieveAuthorizationV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para consultar la autorización de la compra.",
+        "description": "Fachada hacia Procesador de tarjetas para consultar la autorización de la compra.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2288,12 +2392,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/fraudCheck/execute",
       "fullPath": "PUT /system/cards/cardAuthorization/v1/fraudCheck/execute",
-      "description": "Fachada hacia el core bancario para ejecutar la validación antifraude.",
+      "description": "Fachada hacia Procesador de tarjetas para ejecutar la validación antifraude.",
       "errors": "",
       "data": {
         "id": "OP00114",
         "name": "Prx_ExecuteFraudCheckV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para ejecutar la validación antifraude.",
+        "description": "Fachada hacia Procesador de tarjetas para ejecutar la validación antifraude.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2388,12 +2492,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/transferOrder/register",
       "fullPath": "POST /system/payments/paymentOrder/v1/transferOrder/register",
-      "description": "Fachada hacia el core bancario para registrar la orden de transferencia.",
+      "description": "Fachada hacia Red de pagos interbancaria para registrar la orden de transferencia.",
       "errors": "",
       "data": {
         "id": "OP00119",
         "name": "Prx_RegisterTransferOrderV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para registrar la orden de transferencia.",
+        "description": "Fachada hacia Red de pagos interbancaria para registrar la orden de transferencia.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2408,12 +2512,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/orderCancellation/register",
       "fullPath": "POST /system/payments/paymentOrder/v1/orderCancellation/register",
-      "description": "Fachada hacia el core bancario para registrar la cancelación de la orden.",
+      "description": "Fachada hacia Red de pagos interbancaria para registrar la cancelación de la orden.",
       "errors": "",
       "data": {
         "id": "OP00120",
         "name": "Prx_RegisterOrderCancellationV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para registrar la cancelación de la orden.",
+        "description": "Fachada hacia Red de pagos interbancaria para registrar la cancelación de la orden.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2428,12 +2532,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/beneficiary/retrieve",
       "fullPath": "GET /system/payments/paymentOrder/v1/beneficiary/retrieve",
-      "description": "Fachada hacia el core bancario para consultar el beneficiario.",
+      "description": "Fachada hacia Red de pagos interbancaria para consultar el beneficiario.",
       "errors": "",
       "data": {
         "id": "OP00121",
         "name": "Prx_RetrieveBeneficiaryV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para consultar el beneficiario.",
+        "description": "Fachada hacia Red de pagos interbancaria para consultar el beneficiario.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2628,12 +2732,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/paymentInstruction/register",
       "fullPath": "POST /system/payments/paymentExecution/v1/paymentInstruction/register",
-      "description": "Fachada hacia el core bancario para registrar la instrucción de pago.",
+      "description": "Fachada hacia Red de pagos interbancaria para registrar la instrucción de pago.",
       "errors": "",
       "data": {
         "id": "OP00131",
         "name": "Prx_RegisterPaymentInstructionV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para registrar la instrucción de pago.",
+        "description": "Fachada hacia Red de pagos interbancaria para registrar la instrucción de pago.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2648,12 +2752,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/settlement/update",
       "fullPath": "PUT /system/payments/paymentExecution/v1/settlement/update",
-      "description": "Fachada hacia el core bancario para actualizar la liquidación del pago.",
+      "description": "Fachada hacia Red de pagos interbancaria para actualizar la liquidación del pago.",
       "errors": "",
       "data": {
         "id": "OP00132",
         "name": "Prx_UpdateSettlementV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para actualizar la liquidación del pago.",
+        "description": "Fachada hacia Red de pagos interbancaria para actualizar la liquidación del pago.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2668,12 +2772,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/paymentReceipt/retrieve",
       "fullPath": "GET /system/payments/paymentExecution/v1/paymentReceipt/retrieve",
-      "description": "Fachada hacia el core bancario para consultar el comprobante de pago.",
+      "description": "Fachada hacia Red de pagos interbancaria para consultar el comprobante de pago.",
       "errors": "",
       "data": {
         "id": "OP00133",
         "name": "Prx_RetrievePaymentReceiptV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para consultar el comprobante de pago.",
+        "description": "Fachada hacia Red de pagos interbancaria para consultar el comprobante de pago.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2768,12 +2872,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/accountBalance/retrieve",
       "fullPath": "GET /system/accountManagement/currentAccount/v1/accountBalance/retrieve",
-      "description": "Fachada hacia el core bancario para consultar el saldo de la cuenta.",
+      "description": "Fachada hacia Core bancario para consultar el saldo de la cuenta.",
       "errors": "",
       "data": {
         "id": "OP00138",
         "name": "Prx_RetrieveAccountBalanceV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para consultar el saldo de la cuenta.",
+        "description": "Fachada hacia Core bancario para consultar el saldo de la cuenta.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2788,12 +2892,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/accountMovements/retrieve",
       "fullPath": "GET /system/accountManagement/currentAccount/v1/accountMovements/retrieve",
-      "description": "Fachada hacia el core bancario para consultar los movimientos de la cuenta.",
+      "description": "Fachada hacia Core bancario para consultar los movimientos de la cuenta.",
       "errors": "",
       "data": {
         "id": "OP00139",
         "name": "Prx_RetrieveAccountMovementsV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para consultar los movimientos de la cuenta.",
+        "description": "Fachada hacia Core bancario para consultar los movimientos de la cuenta.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2808,12 +2912,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/overdraft/retrieve",
       "fullPath": "GET /system/accountManagement/currentAccount/v1/overdraft/retrieve",
-      "description": "Fachada hacia el core bancario para consultar el sobregiro.",
+      "description": "Fachada hacia Core bancario para consultar el sobregiro.",
       "errors": "",
       "data": {
         "id": "OP00140",
         "name": "Prx_RetrieveOverdraftV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para consultar el sobregiro.",
+        "description": "Fachada hacia Core bancario para consultar el sobregiro.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2928,12 +3032,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/executeFinancialBooking/execute",
       "fullPath": "PUT /system/accountManagement/positionKeeping/v1/executeFinancialBooking/execute",
-      "description": "Fachada hacia el core bancario para ejecutar el asiento contable.",
+      "description": "Fachada hacia Core bancario para ejecutar el asiento contable.",
       "errors": "The Behavior Qualifier cannot include the action term value \"execute\". Remove the Action Term of \"executeFinancialBooking\".",
       "data": {
         "id": "OP00146",
         "name": "Prx_ExecuteExecuteFinancialBookingV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para ejecutar el asiento contable.",
+        "description": "Fachada hacia Core bancario para ejecutar el asiento contable.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -2948,12 +3052,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/executePosition/execute",
       "fullPath": "POST /system/accountManagement/positionKeeping/v1/executePosition/execute",
-      "description": "Fachada hacia el core bancario para ejecutar la posición del producto.",
+      "description": "Fachada hacia Core bancario para ejecutar la posición del producto.",
       "errors": "Invalid Action Term \"execute\" for HTTP method \"POST\". For Action Term \"execute\" use \"PUT,PATCH\"\nThe Behavior Qualifier cannot include the action term value \"execute\". Remove the Action Term of \"executePosition\".",
       "data": {
         "id": "OP00147",
         "name": "Prx_ExecuteExecutePositionV1 \n <<Operation>>",
-        "description": "Fachada hacia el core bancario para ejecutar la posición del producto.",
+        "description": "Fachada hacia Core bancario para ejecutar la posición del producto.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3048,12 +3152,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/partyProfile/retrieve",
       "fullPath": "GET /system/party/partyReferenceDataDirectory/v1/partyProfile/retrieve",
-      "description": "Fachada hacia el repositorio de datos maestros para consultar el perfil de la persona.",
+      "description": "Fachada hacia Repositorio de datos maestros para consultar el perfil de la persona.",
       "errors": "",
       "data": {
         "id": "OP00152",
         "name": "Prx_RetrievePartyProfileV1 \n <<Operation>>",
-        "description": "Fachada hacia el repositorio de datos maestros para consultar el perfil de la persona.",
+        "description": "Fachada hacia Repositorio de datos maestros para consultar el perfil de la persona.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3068,12 +3172,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/contactPoint/execute",
       "fullPath": "PUT /system/party/partyReferenceDataDirectory/v1/contactPoint/execute",
-      "description": "Fachada hacia el repositorio de datos maestros para ejecutar los datos de contacto.",
+      "description": "Fachada hacia Repositorio de datos maestros para ejecutar los datos de contacto.",
       "errors": "",
       "data": {
         "id": "OP00153",
         "name": "Prx_ExecuteContactPointV1 \n <<Operation>>",
-        "description": "Fachada hacia el repositorio de datos maestros para ejecutar los datos de contacto.",
+        "description": "Fachada hacia Repositorio de datos maestros para ejecutar los datos de contacto.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3088,12 +3192,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/address/execute",
       "fullPath": "PUT /system/party/partyReferenceDataDirectory/v1/address/execute",
-      "description": "Fachada hacia el repositorio de datos maestros para ejecutar el domicilio.",
+      "description": "Fachada hacia Repositorio de datos maestros para ejecutar el domicilio.",
       "errors": "",
       "data": {
         "id": "OP00154",
         "name": "Prx_ExecuteAddressV1 \n <<Operation>>",
-        "description": "Fachada hacia el repositorio de datos maestros para ejecutar el domicilio.",
+        "description": "Fachada hacia Repositorio de datos maestros para ejecutar el domicilio.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3188,12 +3292,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/productCatalog/execute",
       "fullPath": "PUT /system/productManagement/productDirectory/v1/productCatalog/execute",
-      "description": "Fachada hacia el repositorio de datos maestros para ejecutar el catálogo de productos.",
+      "description": "Fachada hacia Repositorio de datos maestros para ejecutar el catálogo de productos.",
       "errors": "",
       "data": {
         "id": "OP00159",
         "name": "Prx_ExecuteProductCatalogV1 \n <<Operation>>",
-        "description": "Fachada hacia el repositorio de datos maestros para ejecutar el catálogo de productos.",
+        "description": "Fachada hacia Repositorio de datos maestros para ejecutar el catálogo de productos.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3208,12 +3312,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/productFee/register",
       "fullPath": "POST /system/productManagement/productDirectory/v1/productFee/register",
-      "description": "Fachada hacia el repositorio de datos maestros para registrar las comisiones del producto.",
+      "description": "Fachada hacia Repositorio de datos maestros para registrar las comisiones del producto.",
       "errors": "",
       "data": {
         "id": "OP00160",
         "name": "Prx_RegisterProductFeeV1 \n <<Operation>>",
-        "description": "Fachada hacia el repositorio de datos maestros para registrar las comisiones del producto.",
+        "description": "Fachada hacia Repositorio de datos maestros para registrar las comisiones del producto.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3308,12 +3412,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/exchangeRate/retrieve",
       "fullPath": "GET /system/marketData/publicReferenceDataManagement/v1/exchangeRate/retrieve",
-      "description": "Fachada hacia el repositorio de datos maestros para consultar el tipo de cambio.",
+      "description": "Fachada hacia Repositorio de datos maestros para consultar el tipo de cambio.",
       "errors": "",
       "data": {
         "id": "OP00165",
         "name": "Prx_RetrieveExchangeRateV1 \n <<Operation>>",
-        "description": "Fachada hacia el repositorio de datos maestros para consultar el tipo de cambio.",
+        "description": "Fachada hacia Repositorio de datos maestros para consultar el tipo de cambio.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3328,12 +3432,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/holidayCalendar/retrieve",
       "fullPath": "GET /system/marketData/publicReferenceDataManagement/v1/holidayCalendar/retrieve",
-      "description": "Fachada hacia el repositorio de datos maestros para consultar el calendario de días inhábiles.",
+      "description": "Fachada hacia Repositorio de datos maestros para consultar el calendario de días inhábiles.",
       "errors": "",
       "data": {
         "id": "OP00166",
         "name": "Prx_RetrieveHolidayCalendarV1 \n <<Operation>>",
-        "description": "Fachada hacia el repositorio de datos maestros para consultar el calendario de días inhábiles.",
+        "description": "Fachada hacia Repositorio de datos maestros para consultar el calendario de días inhábiles.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3428,12 +3532,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/notification/update",
       "fullPath": "POST /system/documentManagementAndArchive/correspondence/v1/notification/update",
-      "description": "Fachada hacia el ERP corporativo para actualizar la notificación al cliente.",
+      "description": "Fachada hacia Proveedor de mensajería para actualizar la notificación al cliente.",
       "errors": "Invalid Action Term \"update\" for HTTP method \"POST\". For Action Term \"update\" use \"PUT,PATCH\"",
       "data": {
         "id": "OP00171",
         "name": "Prx_UpdateNotificationV1 \n <<Operation>>",
-        "description": "Fachada hacia el ERP corporativo para actualizar la notificación al cliente.",
+        "description": "Fachada hacia Proveedor de mensajería para actualizar la notificación al cliente.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3448,12 +3552,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/emailMessage/retrieve",
       "fullPath": "GET /system/documentManagementAndArchive/correspondence/v1/emailMessage/retrieve",
-      "description": "Fachada hacia el ERP corporativo para consultar el correo electrónico.",
+      "description": "Fachada hacia Proveedor de mensajería para consultar el correo electrónico.",
       "errors": "",
       "data": {
         "id": "OP00172",
         "name": "Prx_RetrieveEmailMessageV1 \n <<Operation>>",
-        "description": "Fachada hacia el ERP corporativo para consultar el correo electrónico.",
+        "description": "Fachada hacia Proveedor de mensajería para consultar el correo electrónico.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3468,12 +3572,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/smsMessage/register",
       "fullPath": "POST /system/documentManagementAndArchive/correspondence/v1/smsMessage/register",
-      "description": "Fachada hacia el ERP corporativo para registrar el mensaje SMS.",
+      "description": "Fachada hacia Proveedor de mensajería para registrar el mensaje SMS.",
       "errors": "",
       "data": {
         "id": "OP00173",
         "name": "Prx_RegisterSmsMessageV1 \n <<Operation>>",
-        "description": "Fachada hacia el ERP corporativo para registrar el mensaje SMS.",
+        "description": "Fachada hacia Proveedor de mensajería para registrar el mensaje SMS.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3548,12 +3652,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/document/retrieve",
       "fullPath": "GET /system/documentManagementAndArchive/documentDirectory/v1/document/retrieve",
-      "description": "Fachada hacia el ERP corporativo para consultar el documento.",
+      "description": "Fachada hacia ERP corporativo para consultar el documento.",
       "errors": "",
       "data": {
         "id": "OP00177",
         "name": "Prx_RetrieveDocumentV1 \n <<Operation>>",
-        "description": "Fachada hacia el ERP corporativo para consultar el documento.",
+        "description": "Fachada hacia ERP corporativo para consultar el documento.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3568,12 +3672,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/documentMetadata/execute",
       "fullPath": "PUT /system/documentManagementAndArchive/documentDirectory/v1/documentMetadata/execute",
-      "description": "Fachada hacia el ERP corporativo para ejecutar los metadatos del documento.",
+      "description": "Fachada hacia ERP corporativo para ejecutar los metadatos del documento.",
       "errors": "",
       "data": {
         "id": "OP00178",
         "name": "Prx_ExecuteDocumentMetadataV1 \n <<Operation>>",
-        "description": "Fachada hacia el ERP corporativo para ejecutar los metadatos del documento.",
+        "description": "Fachada hacia ERP corporativo para ejecutar los metadatos del documento.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3688,12 +3792,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/ledgerEntry/execute",
       "fullPath": "POST /system/finance/financialAccounting/v1/ledgerEntry/execute",
-      "description": "Fachada hacia el ERP corporativo para ejecutar el asiento en el libro mayor.",
+      "description": "Fachada hacia ERP corporativo para ejecutar el asiento en el libro mayor.",
       "errors": "Invalid Action Term \"execute\" for HTTP method \"POST\". For Action Term \"execute\" use \"PUT,PATCH\"",
       "data": {
         "id": "OP00184",
         "name": "Prx_ExecuteLedgerEntryV1 \n <<Operation>>",
-        "description": "Fachada hacia el ERP corporativo para ejecutar el asiento en el libro mayor.",
+        "description": "Fachada hacia ERP corporativo para ejecutar el asiento en el libro mayor.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3708,12 +3812,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/accountingPeriod/register",
       "fullPath": "POST /system/finance/financialAccounting/v1/accountingPeriod/register",
-      "description": "Fachada hacia el ERP corporativo para registrar el periodo contable.",
+      "description": "Fachada hacia ERP corporativo para registrar el periodo contable.",
       "errors": "",
       "data": {
         "id": "OP00185",
         "name": "Prx_RegisterAccountingPeriodV1 \n <<Operation>>",
-        "description": "Fachada hacia el ERP corporativo para registrar el periodo contable.",
+        "description": "Fachada hacia ERP corporativo para registrar el periodo contable.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3788,12 +3892,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/healthCheck/retrieve",
       "fullPath": "GET /system/iTManagement/systemsOperations/v1/healthCheck/retrieve",
-      "description": "Fachada hacia el ERP corporativo para consultar el estado del servicio.",
+      "description": "Fachada hacia ERP corporativo para consultar el estado del servicio.",
       "errors": "This operation requires changing the description response \"Not content\" to \"No Content\".",
       "data": {
         "id": "OP00189",
         "name": "Prx_RetrieveHealthCheckV1 \n <<Operation>>",
-        "description": "Fachada hacia el ERP corporativo para consultar el estado del servicio.",
+        "description": "Fachada hacia ERP corporativo para consultar el estado del servicio.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -3808,12 +3912,12 @@
       "operationVersionPath": "v1",
       "operationPath": "/v1/auditLog/retrieve",
       "fullPath": "GET /system/iTManagement/systemsOperations/v1/auditLog/retrieve",
-      "description": "Fachada hacia el ERP corporativo para consultar la bitácora de auditoría.",
+      "description": "Fachada hacia ERP corporativo para consultar la bitácora de auditoría.",
       "errors": "",
       "data": {
         "id": "OP00190",
         "name": "Prx_RetrieveAuditLogV1 \n <<Operation>>",
-        "description": "Fachada hacia el ERP corporativo para consultar la bitácora de auditoría.",
+        "description": "Fachada hacia ERP corporativo para consultar la bitácora de auditoría.",
         "active": false,
         "type": "PROXY",
         "width": 300,
@@ -4521,7 +4625,8 @@
         "type": "API",
         "width": 300,
         "parent": "branchLocationOperations"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Branch Location Operations",
@@ -4545,7 +4650,8 @@
         "type": "API",
         "width": 300,
         "parent": "branchLocationOperations"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Rec Branch Location Operations",
@@ -4593,7 +4699,8 @@
         "type": "API",
         "width": 300,
         "parent": "contactCenterOperations"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Contact Center Operations",
@@ -4617,7 +4724,8 @@
         "type": "API",
         "width": 300,
         "parent": "contactCenterOperations"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Rec Contact Center Operations",
@@ -4665,7 +4773,8 @@
         "type": "API",
         "width": 300,
         "parent": "customerAccessEntitlement"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Customer Access Entitlement",
@@ -4689,7 +4798,8 @@
         "type": "API",
         "width": 300,
         "parent": "customerAccessEntitlement"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Rec Customer Access Entitlement",
@@ -4737,7 +4847,8 @@
         "type": "API",
         "width": 300,
         "parent": "customerWorkbench"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Customer Workbench",
@@ -4761,7 +4872,8 @@
         "type": "API",
         "width": 300,
         "parent": "customerWorkbench"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Dom Customer Agreement",
@@ -4785,7 +4897,8 @@
         "type": "API",
         "width": 300,
         "parent": "customerAgreement"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Customer Agreement",
@@ -4809,7 +4922,8 @@
         "type": "API",
         "width": 300,
         "parent": "customerAgreement"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Rec Customer Agreement",
@@ -4857,7 +4971,8 @@
         "type": "API",
         "width": 300,
         "parent": "customerCreditRating"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Customer Credit Rating",
@@ -4881,7 +4996,8 @@
         "type": "API",
         "width": 300,
         "parent": "customerCreditRating"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Dom Customer Offer",
@@ -4905,7 +5021,8 @@
         "type": "API",
         "width": 300,
         "parent": "customerOffer"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Customer Offer",
@@ -4929,7 +5046,8 @@
         "type": "API",
         "width": 300,
         "parent": "customerOffer"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Rec Customer Offer",
@@ -4977,7 +5095,8 @@
         "type": "API",
         "width": 300,
         "parent": "customerCaseManagement"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Customer Case Management",
@@ -5001,7 +5120,8 @@
         "type": "API",
         "width": 300,
         "parent": "customerCaseManagement"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Rec Customer Case Management",
@@ -5049,7 +5169,8 @@
         "type": "API",
         "width": 300,
         "parent": "consumerLoan"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Consumer Loan",
@@ -5073,7 +5194,8 @@
         "type": "API",
         "width": 300,
         "parent": "consumerLoan"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Rec Consumer Loan",
@@ -5121,7 +5243,8 @@
         "type": "API",
         "width": 300,
         "parent": "savingsAccount"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Savings Account",
@@ -5145,7 +5268,8 @@
         "type": "API",
         "width": 300,
         "parent": "savingsAccount"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Rec Savings Account",
@@ -5193,7 +5317,8 @@
         "type": "API",
         "width": 300,
         "parent": "termDeposit"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Term Deposit",
@@ -5217,7 +5342,8 @@
         "type": "API",
         "width": 300,
         "parent": "termDeposit"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Dom Credit Card",
@@ -5241,7 +5367,8 @@
         "type": "API",
         "width": 300,
         "parent": "creditCard"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Credit Card",
@@ -5265,7 +5392,8 @@
         "type": "API",
         "width": 300,
         "parent": "creditCard"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Rec Credit Card",
@@ -5313,7 +5441,8 @@
         "type": "API",
         "width": 300,
         "parent": "cardAuthorization"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Card Authorization",
@@ -5337,7 +5466,8 @@
         "type": "API",
         "width": 300,
         "parent": "cardAuthorization"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Dom Payment Order",
@@ -5361,7 +5491,8 @@
         "type": "API",
         "width": 300,
         "parent": "paymentOrder"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Payment Order",
@@ -5385,7 +5516,8 @@
         "type": "API",
         "width": 300,
         "parent": "paymentOrder"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Rec Payment Order",
@@ -5433,7 +5565,8 @@
         "type": "API",
         "width": 300,
         "parent": "paymentExecution"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Payment Execution",
@@ -5457,7 +5590,8 @@
         "type": "API",
         "width": 300,
         "parent": "paymentExecution"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Dom Current Account",
@@ -5481,7 +5615,8 @@
         "type": "API",
         "width": 300,
         "parent": "currentAccount"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Current Account",
@@ -5505,7 +5640,8 @@
         "type": "API",
         "width": 300,
         "parent": "currentAccount"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Rec Current Account",
@@ -5553,7 +5689,8 @@
         "type": "API",
         "width": 300,
         "parent": "positionKeeping"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Position Keeping",
@@ -5577,7 +5714,8 @@
         "type": "API",
         "width": 300,
         "parent": "positionKeeping"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Dom Party Reference Data Directory",
@@ -5601,7 +5739,8 @@
         "type": "API",
         "width": 300,
         "parent": "partyReferenceDataDirectory"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Party Reference Data Directory",
@@ -5625,7 +5764,8 @@
         "type": "API",
         "width": 300,
         "parent": "partyReferenceDataDirectory"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Rec Party Reference Data Directory",
@@ -5673,7 +5813,8 @@
         "type": "API",
         "width": 300,
         "parent": "productDirectory"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Product Directory",
@@ -5697,7 +5838,8 @@
         "type": "API",
         "width": 300,
         "parent": "productDirectory"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Dom Public Reference Data Management",
@@ -5721,7 +5863,8 @@
         "type": "API",
         "width": 300,
         "parent": "publicReferenceDataManagement"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Public Reference Data Management",
@@ -5745,7 +5888,8 @@
         "type": "API",
         "width": 300,
         "parent": "publicReferenceDataManagement"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Dom Correspondence",
@@ -5769,7 +5913,8 @@
         "type": "API",
         "width": 300,
         "parent": "correspondence"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Correspondence",
@@ -5793,7 +5938,8 @@
         "type": "API",
         "width": 300,
         "parent": "correspondence"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Dom Document Directory",
@@ -5817,7 +5963,8 @@
         "type": "API",
         "width": 300,
         "parent": "documentDirectory"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Document Directory",
@@ -5841,7 +5988,8 @@
         "type": "API",
         "width": 300,
         "parent": "documentDirectory"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Rec Document Directory",
@@ -5889,7 +6037,8 @@
         "type": "API",
         "width": 300,
         "parent": "financialAccounting"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Financial Accounting",
@@ -5913,7 +6062,8 @@
         "type": "API",
         "width": 300,
         "parent": "financialAccounting"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Dom Systems Operations",
@@ -5937,7 +6087,8 @@
         "type": "API",
         "width": 300,
         "parent": "systemsOperations"
-      }
+      },
+      "shape": "hexagonal"
     },
     {
       "name": "Prx Systems Operations",
@@ -5961,7 +6112,8 @@
         "type": "API",
         "width": 300,
         "parent": "systemsOperations"
-      }
+      },
+      "shape": "container"
     },
     {
       "name": "Bus Sales and Service",
@@ -6060,7 +6212,674 @@
       }
     }
   ],
+  "containers": [
+    {
+      "name": "BD Contact Center Operations",
+      "shape": "database",
+      "technology": "PostgreSQL",
+      "description": "Almacena la información del Service Domain Contact Center Operations.",
+      "data": {
+        "id": "CNT0000",
+        "parent": "contactCenterOperations"
+      }
+    },
+    {
+      "name": "BD Customer Workbench",
+      "shape": "database",
+      "technology": "MongoDB",
+      "description": "Almacena la información del Service Domain Customer Workbench.",
+      "data": {
+        "id": "CNT0001",
+        "parent": "customerWorkbench"
+      }
+    },
+    {
+      "name": "BD Customer Agreement",
+      "shape": "database",
+      "technology": "Oracle Database",
+      "description": "Almacena la información del Service Domain Customer Agreement.",
+      "data": {
+        "id": "CNT0002",
+        "parent": "customerAgreement"
+      }
+    },
+    {
+      "name": "BD Customer Credit Rating",
+      "shape": "database",
+      "technology": "Redis",
+      "description": "Almacena la información del Service Domain Customer Credit Rating.",
+      "data": {
+        "id": "CNT0003",
+        "parent": "customerCreditRating"
+      }
+    },
+    {
+      "name": "BD Customer Offer",
+      "shape": "database",
+      "technology": "MongoDB",
+      "description": "Almacena la información del Service Domain Customer Offer.",
+      "data": {
+        "id": "CNT0004",
+        "parent": "customerOffer"
+      }
+    },
+    {
+      "name": "BD Customer Case Management",
+      "shape": "database",
+      "technology": "MongoDB",
+      "description": "Almacena la información del Service Domain Customer Case Management.",
+      "data": {
+        "id": "CNT0005",
+        "parent": "customerCaseManagement"
+      }
+    },
+    {
+      "name": "BD Consumer Loan",
+      "shape": "database",
+      "technology": "Oracle Database",
+      "description": "Almacena la información del Service Domain Consumer Loan.",
+      "data": {
+        "id": "CNT0006",
+        "parent": "consumerLoan"
+      }
+    },
+    {
+      "name": "BD Term Deposit",
+      "shape": "database",
+      "technology": "PostgreSQL",
+      "description": "Almacena la información del Service Domain Term Deposit.",
+      "data": {
+        "id": "CNT0007",
+        "parent": "termDeposit"
+      }
+    },
+    {
+      "name": "BD Current Account",
+      "shape": "database",
+      "technology": "PostgreSQL",
+      "description": "Almacena la información del Service Domain Current Account.",
+      "data": {
+        "id": "CNT0008",
+        "parent": "currentAccount"
+      }
+    },
+    {
+      "name": "BD Position Keeping",
+      "shape": "database",
+      "technology": "PostgreSQL",
+      "description": "Almacena la información del Service Domain Position Keeping.",
+      "data": {
+        "id": "CNT0009",
+        "parent": "positionKeeping"
+      }
+    },
+    {
+      "name": "BD Party Reference Data Directory",
+      "shape": "database",
+      "technology": "Redis",
+      "description": "Almacena la información del Service Domain Party Reference Data Directory.",
+      "data": {
+        "id": "CNT0010",
+        "parent": "partyReferenceDataDirectory"
+      }
+    },
+    {
+      "name": "BD Correspondence",
+      "shape": "database",
+      "technology": "MongoDB",
+      "description": "Almacena la información del Service Domain Correspondence.",
+      "data": {
+        "id": "CNT0011",
+        "parent": "correspondence"
+      }
+    },
+    {
+      "name": "BD Document Directory",
+      "shape": "database",
+      "technology": "Redis",
+      "description": "Almacena la información del Service Domain Document Directory.",
+      "data": {
+        "id": "CNT0012",
+        "parent": "documentDirectory"
+      }
+    },
+    {
+      "name": "BD Financial Accounting",
+      "shape": "database",
+      "technology": "PostgreSQL",
+      "description": "Almacena la información del Service Domain Financial Accounting.",
+      "data": {
+        "id": "CNT0013",
+        "parent": "financialAccounting"
+      }
+    },
+    {
+      "name": "BD Systems Operations",
+      "shape": "database",
+      "technology": "Oracle Database",
+      "description": "Almacena la información del Service Domain Systems Operations.",
+      "data": {
+        "id": "CNT0014",
+        "parent": "systemsOperations"
+      }
+    },
+    {
+      "name": "Event Broker",
+      "shape": "broker",
+      "technology": "Apache Kafka",
+      "description": "Bus de eventos corporativo para la comunicación asíncrona entre Service Domains.",
+      "data": {
+        "id": "CNT0015",
+        "parent": "businessSupport"
+      },
+      "repositories": [
+        {
+          "url": "https://git.example.com/arch-demo/platform-event-broker"
+        }
+      ]
+    },
+    {
+      "name": "Banca en línea",
+      "shape": "webView",
+      "technology": "React SPA",
+      "description": "Portal web de autoservicio para clientes.",
+      "data": {
+        "id": "CNT0016",
+        "parent": "salesAndService"
+      },
+      "repositories": [
+        {
+          "url": "https://git.example.com/arch-demo/channel-web-banking"
+        }
+      ]
+    },
+    {
+      "name": "App móvil",
+      "shape": "mobileApp",
+      "technology": "Flutter",
+      "description": "Aplicación móvil para clientes en iOS y Android.",
+      "data": {
+        "id": "CNT0017",
+        "parent": "salesAndService"
+      },
+      "repositories": [
+        {
+          "url": "https://git.example.com/arch-demo/channel-mobile-app"
+        }
+      ]
+    },
+    {
+      "name": "Portal de backoffice",
+      "shape": "webView",
+      "technology": "Angular",
+      "description": "Herramienta interna para operaciones y soporte.",
+      "data": {
+        "id": "CNT0018",
+        "parent": "businessSupport"
+      },
+      "repositories": [
+        {
+          "url": "https://git.example.com/arch-demo/backoffice-portal"
+        }
+      ]
+    }
+  ],
   "edges": [
+    {
+      "data": {
+        "source": "OP00005",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00006",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00007",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00016",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00017",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00018",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00025",
+        "target": "EXT005",
+        "label": "OIDC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00026",
+        "target": "EXT005",
+        "label": "OIDC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00027",
+        "target": "EXT005",
+        "label": "OIDC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00033",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00034",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00038",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00039",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00040",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00049",
+        "target": "EXT002",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00050",
+        "target": "EXT002",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00051",
+        "target": "EXT002",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00056",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00057",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00058",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00066",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00067",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00068",
+        "target": "EXT006",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00078",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00079",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00080",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00081",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00089",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00090",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00091",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00096",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00097",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00103",
+        "target": "EXT001",
+        "label": "ISO 8583"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00104",
+        "target": "EXT001",
+        "label": "ISO 8583"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00105",
+        "target": "EXT001",
+        "label": "ISO 8583"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00106",
+        "target": "EXT001",
+        "label": "ISO 8583"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00113",
+        "target": "EXT001",
+        "label": "ISO 8583"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00114",
+        "target": "EXT001",
+        "label": "ISO 8583"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00119",
+        "target": "EXT003",
+        "label": "ISO 20022"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00120",
+        "target": "EXT003",
+        "label": "ISO 20022"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00121",
+        "target": "EXT003",
+        "label": "ISO 20022"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00131",
+        "target": "EXT003",
+        "label": "ISO 20022"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00132",
+        "target": "EXT003",
+        "label": "ISO 20022"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00133",
+        "target": "EXT003",
+        "label": "ISO 20022"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00138",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00139",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00140",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00146",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00147",
+        "target": "EXT000",
+        "label": "IBM MQ"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00152",
+        "target": "EXT007",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00153",
+        "target": "EXT007",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00154",
+        "target": "EXT007",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00159",
+        "target": "EXT007",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00160",
+        "target": "EXT007",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00165",
+        "target": "EXT007",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00166",
+        "target": "EXT007",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00171",
+        "target": "EXT004",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00172",
+        "target": "EXT004",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00173",
+        "target": "EXT004",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00177",
+        "target": "EXT008",
+        "label": "SOAP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00178",
+        "target": "EXT008",
+        "label": "SOAP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00184",
+        "target": "EXT008",
+        "label": "SOAP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00185",
+        "target": "EXT008",
+        "label": "SOAP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00189",
+        "target": "EXT008",
+        "label": "SOAP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00190",
+        "target": "EXT008",
+        "label": "SOAP"
+      }
+    },
     {
       "data": {
         "source": "OP00008",
@@ -7179,6 +7998,825 @@
         "source": "OP00203",
         "target": "OP00053",
         "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00011",
+        "target": "CNT0000",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00012",
+        "target": "CNT0000",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00014",
+        "target": "CNT0000",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00030",
+        "target": "CNT0001",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00031",
+        "target": "CNT0001",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00032",
+        "target": "CNT0001",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00035",
+        "target": "CNT0002",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00045",
+        "target": "CNT0003",
+        "label": "RESP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00046",
+        "target": "CNT0003",
+        "label": "RESP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00047",
+        "target": "CNT0003",
+        "label": "RESP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00048",
+        "target": "CNT0003",
+        "label": "RESP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00052",
+        "target": "CNT0004",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00053",
+        "target": "CNT0004",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00054",
+        "target": "CNT0004",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00055",
+        "target": "CNT0004",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00061",
+        "target": "CNT0005",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00062",
+        "target": "CNT0005",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00063",
+        "target": "CNT0005",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00064",
+        "target": "CNT0005",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00072",
+        "target": "CNT0006",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00073",
+        "target": "CNT0006",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00074",
+        "target": "CNT0006",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00075",
+        "target": "CNT0006",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00076",
+        "target": "CNT0006",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00077",
+        "target": "CNT0006",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00095",
+        "target": "CNT0007",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00136",
+        "target": "CNT0008",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00144",
+        "target": "CNT0009",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00145",
+        "target": "CNT0009",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00148",
+        "target": "CNT0010",
+        "label": "RESP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00149",
+        "target": "CNT0010",
+        "label": "RESP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00150",
+        "target": "CNT0010",
+        "label": "RESP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00168",
+        "target": "CNT0011",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00169",
+        "target": "CNT0011",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00170",
+        "target": "CNT0011",
+        "label": "MongoDB Wire"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00174",
+        "target": "CNT0012",
+        "label": "RESP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00175",
+        "target": "CNT0012",
+        "label": "RESP"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00183",
+        "target": "CNT0013",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00187",
+        "target": "CNT0014",
+        "label": "JDBC"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00001",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00004",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00013",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00015",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00021",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00024",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00036",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00037",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00044",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00094",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00100",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00110",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00117",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00118",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00126",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00128",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00134",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00151",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00157",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00164",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00176",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00186",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "OP00188",
+        "target": "CNT0015",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0015",
+        "target": "OP00167",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0015",
+        "target": "OP00168",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0015",
+        "target": "OP00169",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0015",
+        "target": "OP00170",
+        "label": "Kafka"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00008",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00009",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00010",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00019",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00020",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00029",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00041",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00042",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00071",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00083",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00085",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00092",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00093",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00107",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00123",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00124",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00141",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00142",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00143",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00155",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00156",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0016",
+        "target": "OP00180",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00009",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00019",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00028",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00042",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00043",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00059",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00069",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00082",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00083",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00084",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00092",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00107",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00109",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00142",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0017",
+        "target": "OP00155",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0018",
+        "target": "OP00191",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0018",
+        "target": "OP00193",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "CNT0018",
+        "target": "OP00203",
+        "label": "HTTPS"
+      }
+    },
+    {
+      "data": {
+        "source": "PER000",
+        "target": "CNT0016",
+        "label": ""
+      }
+    },
+    {
+      "data": {
+        "source": "PER000",
+        "target": "CNT0017",
+        "label": ""
+      }
+    },
+    {
+      "data": {
+        "source": "PER001",
+        "target": "OP00008",
+        "label": ""
+      }
+    },
+    {
+      "data": {
+        "source": "PER001",
+        "target": "OP00009",
+        "label": ""
+      }
+    },
+    {
+      "data": {
+        "source": "PER001",
+        "target": "OP00010",
+        "label": ""
+      }
+    },
+    {
+      "data": {
+        "source": "PER002",
+        "target": "OP00019",
+        "label": ""
+      }
+    },
+    {
+      "data": {
+        "source": "PER002",
+        "target": "OP00020",
+        "label": ""
+      }
+    },
+    {
+      "data": {
+        "source": "PER002",
+        "target": "OP00069",
+        "label": ""
+      }
+    },
+    {
+      "data": {
+        "source": "PER002",
+        "target": "OP00070",
+        "label": ""
+      }
+    },
+    {
+      "data": {
+        "source": "PER002",
+        "target": "OP00071",
+        "label": ""
+      }
+    },
+    {
+      "data": {
+        "source": "PER003",
+        "target": "CNT0018",
+        "label": ""
       }
     }
   ],
