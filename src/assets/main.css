@@ -1,0 +1,51 @@
+@import './base.css';
+
+:root {
+  --border: #dfe2e6;
+  --muted: #6b7280;
+  --hover: #f1f3f6;
+  --accent: #0b63ce;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #1b1f24;
+  background: #f7f8fa;
+}
+
+/* Minimapa de cytoscape-navigator (se inyecta fuera del ámbito de Vue). */
+#arch-minimap > img {
+  max-width: 100%;
+  max-height: 100%;
+}
+#arch-minimap > canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+#arch-minimap .cytoscape-navigatorView {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: move;
+  background: rgba(11, 99, 206, 0.15);
+  border: 2px solid #0b63ce;
+  border-radius: 4px;
+  box-sizing: border-box;
+  z-index: 102;
+}
+#arch-minimap .cytoscape-navigatorOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 103;
+}
